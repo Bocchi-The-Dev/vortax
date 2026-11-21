@@ -11,6 +11,13 @@ disk, starts QEMU, and gives you VNC access, optionally through a tunnel.
 - **Testable.** The QEMU command is built by one pure function; `vortax selftest --boot` boots a generated
   512-byte guest through the real pipeline to prove an install works.
 
+## The YAML
+
+`vortax.yml` is a simple workflow that runs the dashboard on a GitHub-hosted runner (or your own self-hosted runner).
+
+> **Note:** This workflow is intended for **previewing** the dashboard before you commit to using it. It is not designed for long-running or permanent hosting.
+> GitHub-hosted runners are subject to [GitHub's Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) and [Actions usage limits](https://docs.github.com/en/actions/administering-github-actions/usage-limits-billing-and-administration). You are responsible for ensuring your use complies with them.
+
 ## Install
 
 Debian / Ubuntu (and Debian inside proot on a phone), one command, and `apt upgrade` keeps it current:
