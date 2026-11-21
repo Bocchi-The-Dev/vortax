@@ -6,7 +6,7 @@ on:
       timeout_minutes:
         description: "Minutes before the runner times out (1-360)"
         type: string
-        default: "15"
+        default: "180"
 
 permissions:
   contents: write
