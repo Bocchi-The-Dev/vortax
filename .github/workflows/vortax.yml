@@ -13,12 +13,11 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-24.04
     timeout-minutes: ${{ fromJSON(inputs.timeout_minutes) }}
     env:
       TAILSCALE_AUTHKEY: ${{ secrets.TAILSCALE_AUTHKEY }}
-      TAILSCALE_HOSTNAME: gh-vortax-${{ github.run_id }}
-
+      TAILSCALE_HOSTNAME: gh-ssh-${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
 
@@ -53,10 +52,7 @@ jobs:
       - name: Install Tailscale
         run: |
           curl -fsSL https://tailscale.com/install.sh | sudo sh
-          sudo tailscale up \
-            --authkey "${TAILSCALE_AUTHKEY}" \
-            --hostname "${TAILSCALE_HOSTNAME}" \
-            --ssh
+          sudo tailscale up --authkey "${TAILSCALE_AUTHKEY}" --hostname "${TAILSCALE_HOSTNAME}" --ssh
 
       - name: Enable KVM
         run: |
