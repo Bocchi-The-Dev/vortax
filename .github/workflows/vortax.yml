@@ -58,9 +58,12 @@ jobs:
             --hostname "${TAILSCALE_HOSTNAME}" \
             --ssh
 
-      - name: Add current user to the kvm group
+      - name: Enable KVM
         run: |
-          sudo usermod -aG kvm $USER
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+          | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
 
       - name: Install Vortax
         run: pipx install .
